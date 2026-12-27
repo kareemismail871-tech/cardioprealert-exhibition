@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CardioPreAlert · Group 21304</title>
+  <meta name="description" content="CardioPreAlert: an AI-driven wearable ECG vest reconstructing 12-lead signals. Obour STEM School, Group 21304." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Virtual Scroll Track (drives the 3D Z-axis camera & morphs) -->
+  <div class="scroll-spacer" id="scrollSpacer" aria-hidden="true"></div>
+
+  <!-- Real-Time 60fps 3D Morphing Particle, Tunnel & Liquid Portal Canvas -->
+  <canvas class="spatial-canvas" id="spatialCanvas" aria-hidden="true"></canvas>
+
+  <!-- Fixed Minimal Navigation & Spatial Telemetry Header -->
+  <header class="nav" id="nav">
+    <div class="wrap nav__inner">
+      <a href="#c0" class="logo" data-chamber="0">
+        <svg width="22" height="16" viewBox="0 0 24 18" fill="none" aria-hidden="true">
+          <path d="M1 9h5.5L9 3l3.5 12 3-8 2 2H23" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>CardioPreAlert</span>
+      </a>
+
+      <nav class="nav__links" aria-label="Sections">
+        <button type="button" data-chamber="0" class="is-active">Overview</button>
+        <button type="button" data-chamber="1">The Vest</button>
+        <button type="button" data-chamber="2">How it works</button>
+        <button type="button" data-chamber="3">Results</button>
+        <button type="button" data-chamber="4">Citations</button>
+      </nav>
+
+      <div class="nav__hud" aria-hidden="true">
+        <span class="nav__hud-label">Z-AXIS</span>
+        <span class="nav__hud-val" id="hudDepth">0000m</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Right-Edge Spatial Camera Rail (igloo.inc HUD telemetry) -->
+  <aside class="cam-rail" id="camRail" aria-label="Chamber progress">
+    <span class="cam-rail__num" id="railNum">01</span>
+    <div class="cam-rail__track">
+      <div class="cam-rail__fill" id="railFill"></div>
+    </div>
+    <span class="cam-rail__total">05</span>
+    <div class="cam-rail__dots">
+      <button type="button" data-chamber="0" class="is-active" aria-label="Chamber 1: Overview"></button>
+      <button type="button" data-chamber="1" aria-label="Chamber 2: The Vest"></button>
+      <button type="button" data-chamber="2" aria-label="Chamber 3: How it works"></button>
+      <button type="button" data-chamber="3" aria-label="Chamber 4: Results"></button>
+      <button type="button" data-chamber="4" aria-label="Chamber 5: Citations"></button>
+    </div>
+  </aside>
+
+  <!-- Bottom Minimal Chamber Caption HUD -->
+  <div class="bottom-hud" id="bottomHud" aria-hidden="true">
+    <span id="hudChapter">CHAMBER 01 // CARDIAC FOREWARNING</span>
+    <span class="bottom-hud__hint" id="hudHint">SCROLL TO FLY THROUGH</span>
+  </div>
+
+  <!-- =====================================================================
+       PINNED 3D CAMERA VIEWPORT — 5 SPATIAL CHAMBERS ALONG THE Z-AXIS
+       ===================================================================== -->
+  <main class="viewport" id="viewport">
+
+    <!-- CHAMBER 0: HERO (Deep Abyssal Teal · 3D Pulsing Heart Particle Core) -->
+    <section class="chamber chamber--dark is-active" id="chamber-0" data-index="0">
+      <div class="chamber__content wrap hero">
+        <p class="tag tag--light" id="heroTag">Obour STEM School · Group 21304 · 2026/2027</p>
+        <h1 class="hero__title" id="heroTitle">CardioPreAlert</h1>
+        <p class="hero__slogan" id="heroSlogan">
+          A smart vest that watches your heart and calls for help before silent events escalate.
+        </p>
+
+        <div class="hero__metrics">
+          <div class="metric" id="heroMetricL">
+            <span class="metric__num">94.88%</span>
+            <span class="metric__label">Abnormal ECG screening accuracy</span>
+          </div>
+          <div class="metric__divider"></div>
+          <div class="metric" id="heroMetricR">
+            <span class="metric__num">88.50%</span>
+            <span class="metric__label">Exact-match accuracy across 5 cardiac patterns</span>
+          </div>
+        </div>
+
+        <button type="button" class="enter-portal" data-chamber="1">
+          <span>Enter the prototype</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- CHAMBER 1: THE VEST (Warm Alabaster & Beige Studio · Floating Vest Cutout) -->
+    <section class="chamber chamber--light" id="chamber-1" data-index="1">
+      <div class="chamber__content wrap vest__grid">
+        <div class="vest__text">
+          <p class="tag">02 · The prototype</p>
+          <h2 class="h2">Tap a component<br/><em>to see what it does.</em></h2>
+          <p class="lead">
+            An AD8232 sensor reads the heart’s electrical signal through chest electrodes.
+            A Raspberry Pi Pico 2 W samples it at 250 Hz and streams it for AI analysis.
+          </p>
+
+          <ul class="comp-list" id="compList"></ul>
+
+          <p class="total">Total prototype cost <strong>2,795 EGP</strong></p>
+        </div>
+
+        <div class="vest__stage" id="stage">
+          <div class="vest__halo" aria-hidden="true">
+            <span class="vest__ring vest__ring--1"></span>
+            <span class="vest__ring vest__ring--2"></span>
+            <span class="vest__shadow"></span>
+          </div>
+
+          <div class="vest__viewport" id="vestViewport">
+            <canvas id="vest3dCanvas" class="vest__canvas" aria-label="Interactive 360-degree 3D model of the CardioPreAlert ECG vest"></canvas>
+            <img
+              src="assets/vest-cutout.png"
+              alt="Isolated CardioPreAlert wearable ECG vest prototype photograph"
+              class="vest__img"
+              id="vestPhotoImg"
+              hidden
+            />
+            <div id="hotspots"></div>
+          </div>
+
+          <!-- Minimal 3D Orbit & Mode Controls -->
+          <div class="vest-controls">
+            <span class="vest-controls__hint" id="vestHint">Drag to rotate 360°</span>
+            <div class="vest-controls__btns" id="vestSpinBtns">
+              <button type="button" id="spinLeftBtn" aria-label="Rotate left">↺</button>
+              <button type="button" id="spinResetBtn" aria-label="Reset 3D angle">Front</button>
+              <button type="button" id="spinRightBtn" aria-label="Rotate right">↻</button>
+            </div>
+            <div class="vest-mode-toggle" role="tablist" aria-label="Vest view mode">
+              <button type="button" class="is-active" data-vest-mode="3d">3D Model</button>
+              <button type="button" data-vest-mode="photo">Real Photo</button>
+            </div>
+          </div>
+
+          <!-- Smooth Floating Component Window -->
+          <div class="pop" id="pop" role="dialog" aria-modal="false" aria-labelledby="popTitle" hidden>
+            <button class="pop__close" id="popClose" aria-label="Close">×</button>
+            <p class="pop__kicker" id="popKicker"></p>
+            <h3 class="pop__title" id="popTitle"></h3>
+            <p class="pop__desc" id="popDesc"></p>
+            <dl class="pop__facts">
+              <div><dt>Power</dt><dd id="popPower"></dd></div>
+              <div><dt>Price</dt><dd id="popPrice"></dd></div>
+            </dl>
+            <p class="pop__note" id="popNote"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAMBER 2: HOW IT WORKS (Deep Glacial Teal · 3D Airlock Cards + Double-Helix Morph) -->
+    <section class="chamber chamber--dark" id="chamber-2" data-index="2">
+      <div class="chamber__content wrap">
+        <div class="section__head" id="howHead">
+          <p class="tag tag--light">03 · System architecture</p>
+          <h2 class="h2 h2--light">From one chest lead <em>to a clinician’s screen.</em></h2>
+        </div>
+
+        <ol class="steps">
+          <li class="step" id="stepCard0">
+            <span class="step__num">01</span>
+            <h3>Hardware sensing</h3>
+            <p>The AD8232 and Raspberry Pi Pico 2 W capture the heart’s electrical signal at 250 Hz while NEO-6M GPS tracks the wearer’s coordinates.</p>
+          </li>
+          <li class="step" id="stepCard1">
+            <span class="step__num">02</span>
+            <h3>Two AI models</h3>
+            <p><strong>Model 1</strong> reconstructs an estimated 12-lead ECG from the single chest lead. <strong>Model 2</strong> screens across five acute cardiac patterns.</p>
+          </li>
+          <li class="step" id="stepCard2">
+            <span class="step__num">03</span>
+            <h3>App &amp; GPS alerts</h3>
+            <p>Results stream over Wi-Fi &amp; WebSockets to a Flutter app and doctor dashboard across four risk tiers — dispatching GPS alerts if critical.</p>
+          </li>
+        </ol>
+
+        <div class="risk" id="howRisk">
+          <span class="risk__item"><i style="background:#4FD1C5"></i>Normal</span>
+          <span class="risk__item"><i style="background:#E2B857"></i>Warning</span>
+          <span class="risk__item"><i style="background:#E08A4E"></i>Medical review</span>
+          <span class="risk__item"><i style="background:#E05D50"></i>Critical → alert + GPS location</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAMBER 3: SENSOR & AI RESULTS GRAPHS (Warm Alabaster & Beige · 4 Poster Charts) -->
+    <section class="chamber chamber--light" id="chamber-3" data-index="3">
+      <div class="chamber__content wrap results-wrap">
+        <div class="results__top">
+          <div>
+            <p class="tag">04 · Experimental results</p>
+            <h2 class="h2 results__h2">What the tests <em>showed.</em></h2>
+          </div>
+          <p class="results__sub">
+            Every model cleared the 80% accuracy target on patient-disjoint records from the PTB-XL (21,000 ECGs) and Chapman datasets.
+          </p>
+        </div>
+
+        <div class="charts" id="chartsGrid">
+          <article class="card">
+            <header class="card__head">
+              <h3>Sensor calibration</h3>
+              <span class="chip">V<sub>cal</sub> = 1.040 V<sub>sensor</sub> − 0.018 mV</span>
+            </header>
+            <div class="chart" id="chartCalib"></div>
+            <p class="card__foot">Linear fit aligns AD8232 output with clinical millivolt scales (0.500 → 0.502 mV).</p>
+          </article>
+
+          <article class="card">
+            <header class="card__head">
+              <h3>Noise filtering impact</h3>
+              <span class="legend"><i class="lg-before"></i>Before <i class="lg-after"></i>After</span>
+            </header>
+            <div class="chart" id="chartFilter"></div>
+            <p class="card__foot">Filtering improved every metric; test accuracy climbed from 87.09% to 88.74%.</p>
+          </article>
+
+          <article class="card">
+            <header class="card__head">
+              <h3>Accuracy by cardiac pattern</h3>
+              <span class="chip">ROC-AUC at right</span>
+            </header>
+            <div class="chart" id="chartPatterns"></div>
+            <p class="card__foot">Abnormal ECG screening reached 94.88% (0.9448 AUC); Hypertrophy F1 was 80.65%.</p>
+          </article>
+
+          <article class="card">
+            <header class="card__head">
+              <h3>12-lead reconstruction</h3>
+              <span class="chip">Pearson’s r per lead</span>
+            </header>
+            <div class="leads" id="chartLeads"></div>
+            <p class="card__foot">Model 1 reached r = 0.92 on PTB-XL &amp; 0.91 on Chapman. Supports triage; not a clinical replacement.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAMBER 4: FOOTER / COLOPHON & CITATIONS (Abyssal Teal Monograph Finale) -->
+    <footer class="chamber chamber--dark" id="chamber-4" data-index="4">
+      <div class="chamber__content wrap footer__box">
+        <div class="footer__grid">
+          <div>
+            <p class="tag tag--light">05 · Project colophon</p>
+            <h2 class="h2 h2--light" style="margin-top:8px;">CardioPreAlert</h2>
+            <p class="footer__text" style="margin-top:12px;">
+              Poster T · Obour STEM School<br/>
+              Grade 12 · Semester 1 · 2026/2027 · Group 21304
+            </p>
+
+            <p class="footer__label">Team</p>
+            <p class="footer__text footer__team">Belal Osama · Kareem Ismail · Youssef Hossam</p>
+
+            <p class="footer__label">Acknowledgements</p>
+            <p class="footer__text">
+              Sincere thanks to our school principal Dr. Mohamed Soliman, capstone general leaders Mrs. Hala Saber and Mr. Ahmed Morsy, and our capstone teacher Mr. Assem, as well as our families and teachers.
+            </p>
+          </div>
+
+          <div>
+            <p class="footer__label" style="margin-top:0;">Literature cited</p>
+            <ol class="cites">
+              <li>Presacan, O., et al. (2025). Evaluating the feasibility of 12-lead electrocardiogram reconstruction from limited leads using deep learning. <em>Communications Medicine, 5</em>(1), 139. <a href="https://doi.org/10.1038/s43856-025-00814-w" target="_blank" rel="noopener">doi.org/10.1038/s43856-025-00814-w</a></li>
+              <li>Shao, M., Zhou, Z., Bin, G., Bai, Y., &amp; Wu, S. (2020). A wearable electrocardiogram telemonitoring system for atrial fibrillation detection. <em>Sensors, 20</em>(3), 606. <a href="https://doi.org/10.3390/s20030606" target="_blank" rel="noopener">doi.org/10.3390/s20030606</a></li>
+              <li>Teferra, M. N., Hobbs, D. A., Clark, R. A., &amp; Reynolds, K. J. (2021). Preliminary analysis of a wireless and wearable electronic-textile EASI-based electrocardiogram. <em>Frontiers in Cardiovascular Medicine, 8</em>, 806726. <a href="https://doi.org/10.3389/fcvm.2021.806726" target="_blank" rel="noopener">doi.org/10.3389/fcvm.2021.806726</a></li>
+              <li>Wagner, P., et al. (2020). PTB-XL, a large publicly available electrocardiography dataset. <em>Scientific Data, 7</em>(1), 154. <a href="https://doi.org/10.1038/s41597-020-0495-6" target="_blank" rel="noopener">doi.org/10.1038/s41597-020-0495-6</a></li>
+              <li>World Heart Federation. (2024). Cardiovascular health in Egypt. World Heart Observatory. <a href="https://world-heart-federation.org/world-heart-observatory/countries/egypt/" target="_blank" rel="noopener">world-heart-federation.org</a></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="footer__bottom">
+          <span>© 2026 Group 21304 · Obour STEM School</span>
+          <span>Research prototype · Estimated 12-lead signals do not replace clinical ECGs.</span>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="vest3d.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

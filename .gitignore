@@ -1,0 +1,6 @@
+# Ignore raw source photo & poster PDF (keep public repo lightweight and private)
+photo_2026-12-27_00-14-10.jpg
+21304T.pdf
+*.log
+.DS_Store
+Thumbs.db
